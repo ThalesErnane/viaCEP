@@ -6,7 +6,7 @@ const {
   setDefaultTimeout,
 } = require('@cucumber/cucumber');
 const { chromium } = require('playwright');
-const { HomePage } = require('../pages/home.page');
+const { ConsultaCepPage } = require('../pages/consulta-cep.page');
 
 setDefaultTimeout(60 * 1000);
 
@@ -20,7 +20,7 @@ Before(async function () {
   this.browser = browser;
   this.context = await browser.newContext();
   this.page = await this.context.newPage();
-  this.homePage = new HomePage(this.page, process.env.BASE_URL);
+  this.consultaCepPage = new ConsultaCepPage(this.page);
 });
 
 After(async function () {

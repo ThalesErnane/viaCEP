@@ -1,155 +1,176 @@
 # Dominando Playwright
 
-Projeto de testes automatizados com [Playwright](https://playwright.dev/) e exemplo BDD com [Cucumber](https://cucumber.io/) usando padrão Page Object.
+Projeto de automação com Playwright e Cucumber (BDD), focado em validações do ViaCEP em dois fluxos:
 
-## Pré-requisitos
+- Web (formulário no site)
+- API (consultas HTTP diretas)
 
-- [Node.js](https://nodejs.org/) versão 18 ou superior
-- npm (incluído com o Node.js)
+## Requisitos
+
+- Node.js 18+
+- npm
 
 ## Instalação
 
-### 1. Clone o repositório
-
-```bash
-git clone <url-do-repositorio>
-cd dominando_playwright
-```
-
-### 2. Instale as dependências do projeto
+1. Instalar dependências do projeto:
 
 ```bash
 npm install
 ```
 
-> O projeto já inclui as dependências de Playwright e Cucumber no package.json.
-
-### 3. Instale os browsers do Playwright
+2. Instalar browsers do Playwright:
 
 ```bash
 npx playwright install
 ```
 
-> Isso instala o Chromium, Firefox e WebKit (Safari) utilizados nos testes.
-
-Caso queira instalar apenas um browser específico:
+Opcional, para instalar apenas Chromium:
 
 ```bash
 npx playwright install chromium
-npx playwright install firefox
-npx playwright install webkit
 ```
 
-## Executando os testes
+## Estrutura principal
 
-### Testes Playwright (runner padrão)
-
-```bash
-npx playwright test
+```text
+cucumber/
+	features/
+		consulta-cep-web.feature
+		consulta-cep-api.feature
+	pages/
+		consulta-cep.page.js
+	step-definitions/
+		consulta-cep-web.steps.js
+		consulta-cep-api.steps.js
+	support/
+		hooks.js
+		world.js
+tests/
+	consultaCep.spec.ts
+playwright.config.ts
+package.json
 ```
 
-Ou usando o script npm:
+## Execução dos testes
+
+## Playwright Test (spec)
+
+Executa os testes do diretório `tests/`:
 
 ```bash
 npm run test:pw
 ```
 
-### Um arquivo específico
+## Cucumber (todos os cenários)
+
+Headless (padrão):
 
 ```bash
-npx playwright test tests/example.spec.ts
+npm run test:cucumber
 ```
 
-### Com browser visível (headed)
+Headed (browser visível):
 
 ```bash
-npx playwright test --headed
+npm run test:cucumber:headed
 ```
 
-### Com interface visual (UI Mode)
+## Cucumber Web
+
+Todos os cenários Web:
 
 ```bash
-npx playwright test --ui
+npm run test:web
 ```
 
-### Em um browser específico
+Apenas smoke Web:
 
 ```bash
-npx playwright test --project=chromium
-npx playwright test --project=firefox
-npx playwright test --project=webkit
+npm run test:web:smoke
 ```
 
-### Testes Cucumber (BDD + Page Object)
+Apenas regressão Web:
 
-| Modo | Comando |
-|------|---------|
-| Headless (padrão) | `npm run test:cucumber` |
-| Headed (browser visível) | `npm run test:cucumber:headed` |
+```bash
+npm run test:web:regressao
+```
 
-Esse comando executa os cenarios em cucumber/features com:
+## Cucumber API
 
-- hooks em cucumber/support
-- steps em cucumber/step-definitions
-- page objects em cucumber/pages
+Todos os cenários API:
 
-> O modo headed é controlado pela variável de ambiente `HEADED` usando `cross-env`, compatível com Windows, Linux e macOS.
+```bash
+npm run test:api
+```
 
-## Relatório de testes
+Apenas smoke API:
 
-Após a execução, abra o relatório HTML gerado:
+```bash
+npm run test:api:smoke
+```
+
+Apenas regressão API:
+
+```bash
+npm run test:api:regressao
+```
+
+## Execução via npx (sem scripts)
+
+Se preferir rodar comando completo:
+
+```bash
+npx cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js cucumber/features/consulta-cep-web.feature
+```
+
+```bash
+npx cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js cucumber/features/consulta-cep-api.feature
+```
+
+Com filtro por tags no PowerShell (usar aspas):
+
+```bash
+npx cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js --tags "@web and @smoke" cucumber/features/consulta-cep-web.feature
+```
+
+```bash
+npx cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js --tags "@smoke" cucumber/features/consulta-cep-api.feature
+```
+
+## Relatórios
+
+Após executar testes Playwright, abrir relatório HTML:
 
 ```bash
 npx playwright show-report
 ```
 
-## Estrutura do projeto
+## Tags utilizadas
 
-```
-├── tests/                  # Arquivos de teste (.spec.ts)
-│   └── example.spec.ts
-├── cucumber/
-│   ├── features/           # Arquivos .feature do Cucumber
-│   │   └── playwright-home.feature
-│   ├── pages/              # Page Objects
-│   │   └── home.page.js
-│   ├── step-definitions/   # Definicao dos steps
-│   │   └── playwright-home.steps.js
-│   └── support/            # World e Hooks do Cucumber
-│       ├── hooks.js
-│       └── world.js
-├── playwright-report/      # Relatório HTML gerado automaticamente
-├── test-results/           # Artefatos dos testes (screenshots, traces)
-├── playwright.config.ts    # Configuração do Playwright
-├── package.json
-└── README.md
+Exemplos de tags usadas no projeto:
+
+- `@web`
+- `@api`
+- `@smoke`
+- `@regressao`
+- `@CT01`, `@CT02`, etc.
+
+Exemplo para executar um caso específico:
+
+```bash
+npx cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js --tags "@CT01" cucumber/features/consulta-cep-api.feature
 ```
 
-## Configuração
+## Problemas comuns
 
-As configurações principais estão em `playwright.config.ts`:
+1. `0 scenarios / 0 steps`
+- Verifique se o caminho da feature está correto.
+- Verifique se a tag usada no `--tags` existe na feature.
+- Confirme que os `--require` apontam para `cucumber/support/world.js`, `cucumber/support/hooks.js` e `cucumber/step-definitions/**/*.js`.
 
-- **testDir**: diretório dos testes (`./tests`)
-- **fullyParallel**: testes rodam em paralelo
-- **reporter**: relatório no formato HTML
-- **projects**: Chromium, Firefox e WebKit configurados
+2. `Missing script: test:web:smoke`
+- Rode `npm run` para listar scripts disponíveis.
+- Use os scripts definidos em `package.json`.
 
-## Exemplo Cucumber criado
-
-O exemplo do Cucumber replica o fluxo do tests/example.spec.ts em dois cenarios:
-
-- valida o titulo contendo Playwright
-- clica em Get started e valida o heading Installation
-
-Com isso, voce tem no mesmo projeto:
-
-- abordagem classica com Playwright Test
-- abordagem BDD com Cucumber + Page Object
-
-### Scripts disponíveis
-
-| Script | Descrição |
-|--------|-----------|
-| `npm run test:pw` | Roda todos os testes Playwright |
-| `npm run test:cucumber` | Roda os cenários Cucumber (headless) |
-| `npm run test:cucumber:headed` | Roda os cenários Cucumber com browser visível |
+3. PowerShell interpretando tags incorretamente
+- Use tags entre aspas, por exemplo: `--tags "@smoke"`.

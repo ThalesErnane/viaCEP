@@ -6,7 +6,13 @@
   "scripts": {
     "test:pw": "playwright test",
     "test:cucumber": "cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js cucumber/features/**/*.feature",
-    "test:cucumber:headed": "cross-env HEADED=true cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js cucumber/features/**/*.feature"
+    "test:cucumber:headed": "cross-env HEADED=true cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js cucumber/features/**/*.feature",
+    "test:web": "cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js cucumber/features/consulta-cep-web.feature",
+    "test:web:smoke": "cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js --tags \"@web and @smoke\" cucumber/features/consulta-cep-web.feature",
+    "test:web:regressao": "cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js --tags \"@web and @regressao\" cucumber/features/consulta-cep-web.feature",
+    "test:api": "cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js cucumber/features/consulta-cep-api.feature",
+    "test:api:smoke": "cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js --tags \"@smoke\" cucumber/features/consulta-cep-api.feature",
+    "test:api:regressao": "cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js --tags '@regressao' cucumber/features/consulta-cep-api.feature"
   },
   "keywords": [],
   "author": "",
