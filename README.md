@@ -160,17 +160,3 @@ Exemplo para executar um caso específico:
 ```bash
 npx cucumber-js --require cucumber/support/world.js --require cucumber/support/hooks.js --require cucumber/step-definitions/**/*.js --tags "@CT01" cucumber/features/consulta-cep-api.feature
 ```
-
-## Problemas comuns
-
-1. `0 scenarios / 0 steps`
-- Verifique se o caminho da feature está correto.
-- Verifique se a tag usada no `--tags` existe na feature.
-- Confirme que os `--require` apontam para `cucumber/support/world.js`, `cucumber/support/hooks.js` e `cucumber/step-definitions/**/*.js`.
-
-2. `Missing script: test:web:smoke`
-- Rode `npm run` para listar scripts disponíveis.
-- Use os scripts definidos em `package.json`.
-
-3. PowerShell interpretando tags incorretamente
-- Use tags entre aspas, por exemplo: `--tags "@smoke"`.
